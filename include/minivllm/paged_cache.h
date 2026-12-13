@@ -54,6 +54,7 @@ public:
     }
     std::size_t size() const override { return size_; }
     std::size_t block_size() const { return pool_.block_size(); }
+    bool uses_pool(const BlockPool& pool) const { return &pool_ == &pool; }
     const KV& at(std::size_t position) const override {
         if (position >= size_) throw std::out_of_range("KV position");
         return pool_.blocks_[blocks_[position / block_size()]].entries[position % block_size()];
