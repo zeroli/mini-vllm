@@ -53,3 +53,19 @@ TEST(prefix_rejects_foreign_or_partial_blocks) {
     try { prefixes.insert({1}, cache, 1); } catch (const std::invalid_argument&) { threw = true; }
     CHECK(threw);
 }
+
+TEST(prefix_evicts_least_recently_used_entry) {
+    BlockPool pool(4, 1);
+    PrefixCache prefixes(pool, 2);
+    PagedCache first(pool), second(pool), third(pool);
+    first.append(KV{});
+    second.append(KV{});
+    third.append(KV{});
+    prefixes.insert({1}, first, 1);
+    prefixes.insert({2}, second, 1);
+    CHECK(prefixes.lookup({1, 9})->size() == 1);
+    prefixes.insert({3}, third, 1);
+    CHECK(prefixes.lookup({1, 9})->size() == 1);
+    CHECK(prefixes.lookup({2, 9})->size() == 0);
+    CHECK(prefixes.lookup({3, 9})->size() == 1);
+}

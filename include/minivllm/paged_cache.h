@@ -16,6 +16,10 @@ public:
             free_.push_back(count - i - 1);
         }
     }
+    BlockPool(const BlockPool&) = delete;
+    BlockPool& operator=(const BlockPool&) = delete;
+    BlockPool(BlockPool&&) = delete;
+    BlockPool& operator=(BlockPool&&) = delete;
     std::size_t block_size() const { return block_size_; }
     std::size_t capacity() const { return blocks_.size(); }
     std::size_t free_blocks() const { return free_.size(); }
